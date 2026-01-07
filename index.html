@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>型号查询</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 420px;
+      margin: auto;
+      padding: 30px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .result {
+      margin-top: 20px;
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>型号查询</h2>
+
+<input id="model" placeholder="请输入型号，如 AC11">
+<button onclick="search()">搜索</button>
+
+<div id="result" class="result"></div>
+
+<script>
+const API_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AehSKLgQ9rGxt9ZhdShSwLGdxqxMqwwnTAsNmWWgmgBQQn97qrg2JGrFr4Ez2LbK_qv2H2hOph6UyoLwtecMIu_EXuBjPGvU0TTlSvxLAwyBafzvx5X7CNXDTv2Xt1nZmItDpcS666octxNBrD1YcPYlaeJ_oULUdKHEICcoeK00Y6qqRCOGTQsCijA0JOZPQyUQ9ryx1eX-XqnVE9LqmVXuVZ5Sgfz6oCCVMSlLTnwT9UoNk86TpOcPUHvFuzu07i1Ja9W_whK7xzFId8GC0a0IcAao0akcsA&lib=M4C-DE60Dj5fmgsWiVk2URWo1u7onuRDw";
+
+async function search() {
+  const model = document.getElementById("model").value.trim();
+  const res = await fetch(API_URL);
+  const data = await res.json();
+
+  const item = data.find(d => d["型号"] === model);
+  const div = document.getElementById("result");
+
+  if (!item) {
+    div.innerHTML = "未找到该型号";
+    return;
+  }
+
+  div.innerHTML = `
+    <b>型号：</b>${item["型号"]}<br>
+    <b>看板1：</b>${item["看板1"]}<br>
+    <b>看板2：</b>${item["看版2"]}<br>
+    <b>看板3：</b>${item["看板3"]}
+  `;
+}
+</script>
+
+</body>
+</html>
